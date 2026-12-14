@@ -29,14 +29,30 @@ def read_pe(path: str) -> dict:
     finally:
         image.close()
 
+def compare_reference_hash(text_sha256: str, references: list[dict]) -> list[dict]:
+    """Return all catalog entries with the same code-section hash."""
+    return [entry for entry in references if entry["text_sha256"] == text_sha256]
+
+
 def main():
     parser = argparse.ArgumentParser(description="Calculate PE and .text fingerprints.")
     parser.add_argument("sample", help="Path to a local PE file")
+    parser.add_argument("--compare-references", action="store_true",
+                        help="Include exact .text matches from the local catalog")
     args = parser.parse_args()
     try:
         observation = read_pe(args.sample)
     except (OSError, ValueError, StopIteration, pefile.PEFormatError) as error:
         parser.exit(2, f"PE analysis failed: {error or 'missing .text section'}\n")
+    if args.compare_references:
+        catalog = Path(__file__).with_name("references.json")
+        try:
+            references = json.loads(catalog.read_text(encoding="utf-8"))
+            observation["reference_matches"] = compare_reference_hash(
+                observation["text_sha256"], references
+            )
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            parser.exit(2, f"Reference catalog failed: {error}\n")
     print(json.dumps(observation, indent=2))
 
 
