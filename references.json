@@ -1,0 +1,20 @@
+[
+  {
+    "version": "43.8.0",
+    "text_sha256": "f79b203c9ba29b7682cd0999ce04938d45ddf2956940c08dde87d06958645415",
+    "archive_sha256": "7d9854c412a12224e69eae191a0d7b673dc0903dbca040e3d35ed949ad70e5da",
+    "source": "https://github.com/electron/electron/releases/tag/v43.8.0"
+  },
+  {
+    "version": "43.8.1",
+    "text_sha256": "221ab150375f3bef95b9706a49ebabab122d9ed8864f0f49175d4747d79779a3",
+    "archive_sha256": "ce7eedcef94de0d12b9ba54d5244f5a323c00e17b5cdea2ef0e4f440e1a74c4c",
+    "source": "https://github.com/electron/electron/releases/tag/v43.8.1"
+  },
+  {
+    "version": "43.8.4",
+    "text_sha256": "a42073aa5fcdda08ce6f6458060c45b2ce6628db7c55f0bd66831d45ff9923e0",
+    "archive_sha256": "c9974747ee3feeb338be107d431eb7e53d4a3f37a6fd9af85f7ae554cd9385b8",
+    "source": "https://github.com/electron/electron/releases/tag/v43.8.4"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "component": "Electron",
+  "markers": [
+    "Electron/"
+  ],
+  "patches": [
+    {
+      "id": "CVE-2026-115570",
+      "branch": 43,
+      "fixed": "43.8.1",
+      "scope": "Доверие к промежуточным TLS-сертификатам",
+      "advisory": "https://github.com/electron/electron/security/advisories/GHSA-jr5w-w6x2-84p9",
+      "commit": "https://github.com/electron/electron/commit/817c43f925677eb88034bfba4f0b8dfd28e7ad20",
+      "function_reference": {
+        "name": "node::crypto::CertVerifyCallback",
+        "size": 139,
+        "sha256": "1a8c44f008ed4648f24cfe6b58126313de6390d6db9ca52316f8f44897580ddc",
+        "source": "https://github.com/electron/electron/releases/tag/v43.8.1"
+      }
+    },
+    {
+      "id": "CVE-2026-113798",
+      "branch": 43,
+      "fixed": "43.7.6",
+      "scope": "Проверка разрешения Pointer Lock",
+      "advisory": "https://github.com/electron/electron/security/advisories/GHSA-x562-297c-g43g",
+      "commit": "https://github.com/electron/electron/commit/076c7496791a45968cf8d9e76e9657bc161ea979",
+      "function_reference": {
+        "name": "electron::WebContentsPermissionHelper::RequestPointerLockPermission",
+        "size": 287,
+        "sha256": "db81aef7f1e53b836734a79a45ddc913fdf19b4c32105deb8b6b20eeb33ed531",
+        "source": "https://github.com/electron/electron/releases/tag/v43.8.1"
+      }
+    }
+  ]
+}
